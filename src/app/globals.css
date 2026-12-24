@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+@custom-variant light ([data-theme="light"] &:not(.m2 *));
+
+@theme inline {
+  --color-black: var(--base);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-mute: var(--mute);
+  --color-hint: var(--hint);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-mark: var(--mark);
+  --color-onmark: var(--onmark);
+  --color-tint: var(--tint);
+  --color-brand: var(--brand);
+  --color-heading: var(--heading);
+  --color-onsignal: var(--onsignal);
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-mono: var(--font-archivo), Arial, sans-serif;
+  --font-display: var(--font-archivo), Arial, sans-serif;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-tick: tick 8s linear infinite;
+  --animate-tick-slow: tick 60s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes tick {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer base {
+  /* `on-dark` garde une zone sombre (photo) même en thème clair. */
+  :root,
+  .on-dark {
+    --base: #070d22;
+    --ink: #0a1330;
+    --panel: #0d183b;
+    --brand: #142252;
+    --line: #24305a;
+    --paper: #fff;
+    --heading: #fff;
+    --mute: #b9c0d6;
+    --hint: #8b94b3;
+    --accent: #a9b6dc;
+    --tint: #8d9cc8;
+    --mark: #1b2b61;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #0a1330;
+    color: var(--mute);
+  }
+  [data-theme="light"] {
+    --base: #f4f5f8;
+    --ink: #fff;
+    --panel: #fff;
+    --brand: #0a1330;
+    --line: #dfe2ea;
+    --paper: #0a1330;
+    --heading: #0a1330;
+    --mute: #4b5368;
+    --hint: #687087;
+    --accent: #46568a;
+    --tint: #7583ac;
+    --mark: #0a1330;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #0a1330;
+    color-scheme: light;
+  }
+
+  /* Palette B : anthracite et orange. */
+  [data-palette="b"],
+  [data-palette="b"] .on-dark {
+    --base: #0c0d0e;
+    --ink: #141517;
+    --panel: #191b1d;
+    --brand: #212326;
+    --line: #303337;
+    --paper: #fff;
+    --heading: #fff;
+    --mute: #b8babd;
+    --hint: #8c9094;
+    --accent: #ff7a1f;
+    --tint: #ff6400;
+    --mark: #26292c;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #141517;
+  }
+  [data-palette="b"][data-theme="light"] {
+    --base: #f4f4f3;
+    --ink: #fff;
+    --panel: #fff;
+    --brand: #1a1c1e;
+    --line: #e0e0de;
+    --paper: #1a1c1e;
+    --heading: #1a1c1e;
+    --mute: #55585c;
+    --hint: #6d7074;
+    --accent: #b84000;
+    --tint: #ff6400;
+    --mark: #1a1c1e;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #141517;
+  }
+
+  /* Palette C : bleu nuit et sable. */
+  [data-palette="c"],
+  [data-palette="c"] .on-dark {
+    --base: #070d22;
+    --ink: #0a1330;
+    --panel: #0d183b;
+    --brand: #142252;
+    --line: #24305a;
+    --paper: #fbf6ec;
+    --heading: #fbf6ec;
+    --mute: #bfc3cf;
+    --hint: #9196a8;
+    --accent: #dcc08a;
+    --tint: #dcc08a;
+    --mark: #dcc08a;
+    --onmark: #0a1330;
+    --signal: #dcc08a;
+    --signal-hover: #ebd5aa;
+    --onsignal: #0a1330;
+  }
+  [data-palette="c"][data-theme="light"] {
+    --base: #f3ede1;
+    --ink: #fffdf9;
+    --panel: #fffdf9;
+    --brand: #0a1330;
+    --line: #e2d9c7;
+    --paper: #0a1330;
+    --heading: #0a1330;
+    --mute: #55565e;
+    --hint: #706f70;
+    --accent: #7d5c26;
+    --tint: #a07a3c;
+    --mark: #e5d2ab;
+    --onmark: #0a1330;
+    --signal: #0a1330;
+    --signal-hover: #1f2f63;
+    --onsignal: #fff;
+  }
+  /* Maquette 3 : fond bleu nuit #070d22 et orange, quelle que soit la palette choisie sur la maquette 1. */
+  html:root:has(.m3),
+  :root:has(.m3) .on-dark {
+    --emblem-outline: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+    --base: #070d22;
+    --ink: #070d22;
+    --panel: #0d1533;
+    --brand: #121c42;
+    --line: #263056;
+    --paper: #fff;
+    --heading: #fff;
+    --mute: #b9c0d6;
+    --hint: #8b94b3;
+    --accent: #ff7a1f;
+    --tint: #ff6400;
+    --mark: #1a2654;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #141517;
+  }
+  :root[data-theme="light"]:has(.m3) {
+    --emblem-outline: none;
+    --base: #f4f4f3;
+    --ink: #fff;
+    --panel: #fff;
+    --brand: #070d22;
+    --line: #e0e0de;
+    --paper: #1a1c1e;
+    --heading: #1a1c1e;
+    --mute: #55585c;
+    --hint: #6d7074;
+    --accent: #b84000;
+    --tint: #ff6400;
+    --mark: #070d22;
+    --onmark: #fff;
+    --signal: #ff6400;
+    --signal-hover: #ff7f2a;
+    --onsignal: #141517;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  body {
+    @apply bg-black font-sans text-mute antialiased;
+  }
+  ::selection {
+    @apply bg-signal text-onsignal;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+/* Maquette 2 : ses propres couleurs, indépendantes des thèmes et palettes de la maquette 1. */
+@layer components {
+  .m2 {
+    --base: #11152f;
+    --ink: #090c22;
+    --panel: #171b39;
+    --brand: #171b39;
+    --line: #2a2f55;
+    --paper: #fff;
+    --heading: #fff;
+    --mute: #b6bbd4;
+    --hint: #8c92b3;
+    --accent: #ff7a1f;
+    --tint: #ff7a1f;
+    --mark: #ff6a0a;
+    --onmark: #090c22;
+    --signal: #ff6a0a;
+    --signal-hover: #ff8a3d;
+    --onsignal: #090c22;
+    font-family: var(--font-hanken), sans-serif;
+    color: var(--mute);
+    color-scheme: dark;
+  }
+  .m2 em {
+    color: var(--accent);
+    font-weight: 500;
+  }
+}
+
+/* Maquette 3 : Hanken Grotesk partout et titres sans majuscules. */
+@layer components {
+  .m3 {
+    --font-archivo: var(--font-hanken);
+    --font-display: var(--font-hanken), Arial, sans-serif;
+    --font-mono: var(--font-hanken), Arial, sans-serif;
+    --title-case: none;
+    --h1-accent: #8d9cc8;
+    --section-space: 40px;
+    --section-space-lg: 64px 56px;
+    --title-tracking: -0.025em;
+    --title-word-spacing: 0;
+  }
+}
+
+/* Halos bleu et orange découpés en lames verticales. */
+@utility m2-glow {
+  background-image:
+    repeating-linear-gradient(90deg, rgb(9 12 34 / 0) 0, rgb(9 12 34 / 0.42) 64px),
+    radial-gradient(38% 62% at 0% 46%, rgb(38 98 255 / 0.85), transparent),
+    radial-gradient(34% 56% at 100% 54%, rgb(255 106 10 / 0.6), transparent);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 64rem) {
+    padding-inline: 30px;
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section-space, 90px);
+  @media (width >= 64rem) {
+    padding-block: var(--section-space-lg, 160px);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 92%;
+  text-transform: var(--title-case, uppercase);
+  letter-spacing: var(--title-tracking, 0);
+  word-spacing: var(--title-word-spacing, 0.08em);
+}
+
+/* Ligne d'accent des titres. */
+@utility title-accent {
+  color: var(--tint);
+}
+
+/* Étoile à cinq branches du logo. */
+@utility star {
+  clip-path: polygon(50% 0, 65% 34.500%, 100% 38%, 73.500% 61%, 81% 95%, 50% 77%, 19% 95%, 26.500% 61%, 0 38%, 35% 34.500%);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  @media (width >= 64rem) {
+    font-size: 14px;
+  }
+}
+
+/* Maquette 3 : l'image se pose lentement à l'ouverture de la page. */
+@keyframes settle {
+  from {
+    scale: 1.1;
+  }
+}
+@utility settle {
+  animation: settle 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Maquette 3 : filet qui se trace sous un lien au survol. */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition-property: color, background-size;
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover,
+  &:focus-visible {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+@utility fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
